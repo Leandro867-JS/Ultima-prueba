@@ -8,7 +8,7 @@ export default function HotelApp() {
   const [busqueda, setBusqueda] = useState('');
   const [reservaEditando, setReservaEditando] = useState(null);
 
-  // Inicialización Perezosa: Lee el LocalStorage ANTES de iniciar el estado
+
   const [reservas, setReservas] = useState(() => {
     const storedReservas = localStorage.getItem(KEY);
     return storedReservas ? JSON.parse(storedReservas) : [];
