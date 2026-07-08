@@ -5,18 +5,15 @@ import ListaReservas from './ListaReservas';
 const KEY = "hotelApp.reservas";
 
 export default function HotelApp() {
-  const [reservas, setReservas] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [reservaEditando, setReservaEditando] = useState(null);
 
-
-  useEffect(() => {
-    const storedReservas = JSON.parse(localStorage.getItem(KEY));
-    if (storedReservas) {
-      setReservas(storedReservas);
-    }
-  }, []);
-
+  // Inicialización Perezosa: Lee el LocalStorage ANTES de iniciar el estado
+  const [reservas, setReservas] = useState(() => {
+    const storedReservas = localStorage.getItem(KEY);
+    return storedReservas ? JSON.parse(storedReservas) : [];
+  });
+   
   
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(reservas));
@@ -24,6 +21,7 @@ export default function HotelApp() {
 
 
   const guardarReserva = (reserva) => {
+    console.log("Guardando", reserva);
     if (reservaEditando) {
       setReservas(reservas.map(r => r.id === reserva.id ? reserva : r));
       setReservaEditando(null);
